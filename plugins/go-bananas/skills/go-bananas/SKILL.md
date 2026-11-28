@@ -33,7 +33,7 @@ Use `generate_with_recraft` when the user wants an SVG (vector) image, a logo, a
 - `recraft_not_connected`: tell the user to open the Go Bananas Dashboard and choose Connect Recraft on the Recraft row, then try again. `recraft_reconnect_required`: choose Reconnect on that row.
 - `recraft_workspace_not_personal`: Recraft's active account is a team workspace. Tell them to switch Recraft back to their personal account; Go Bananas only uses personal credits and never switches accounts itself.
 - An error that says Recraft may have made the image and charged credits, or that Recraft made images Go Bananas could not save: do not retry. Pass on any Recraft image links it lists and ask the user to check their Recraft account first. The first comes when Recraft got the request but no clear answer came back, for example a timeout, a dropped connection or an unreadable reply. Cancelling after the request reached Recraft does not stop it: Recraft still makes and charges for the images, and Go Bananas saves them to the gallery once Recraft's reply comes back.
-- `oauth_required`: an API-key client cannot use it; Recraft needs a signed-in user. `scope_required`: the OAuth grant lacks `images:generate`; re-authenticate and approve it. `recraft_unavailable`: Connect Recraft is switched off for this workspace; use another lane.
+- `oauth_required`: an API-key client cannot use it; Recraft needs a signed-in user. `scope_required`: the OAuth grant lacks `images:generate` or `recraft:generate` ("Spend your own Recraft credits" on the consent page); re-authenticate and approve both. `recraft_unavailable`: Connect Recraft is switched off for this workspace; use another lane.
 
 ## Quick Start
 
