@@ -16,9 +16,9 @@ Check whether the current OAuth user has a connected subscription runner. Call t
 
 ### generate_with_recraft
 
-Make raster or SVG images on the user's own Recraft account and save them to the gallery. Spends their personal Recraft credits; needs OAuth and a Connect Recraft link. Errors carry `(code: ...)`: `recraft_not_connected`, `recraft_reconnect_required`, `recraft_workspace_not_personal`, `recraft_model_unavailable`, `recraft_error`, `oauth_required`, `scope_required`, `recraft_unavailable`. SVG results cannot be edited.
+Make raster or SVG images on the user's own Recraft account and save them to the gallery. Spends their personal Recraft credits; needs OAuth and a Connect Recraft link. Errors carry `(code: ...)`: `recraft_not_connected`, `recraft_reconnect_required`, `recraft_workspace_not_personal`, `recraft_model_unavailable`, `recraft_error`, `oauth_required`, `scope_required`, `recraft_unavailable`, `idempotency_conflict`. SVG results cannot be edited.
 
-**Parameters:** `prompt` (required), `model` (`recraftv4_1` default, `recraftv4_1_vector`, `recraftv4_1_raster`, `recraftv4_1_flash_raster`, Pro variants), `image_size`, `input_style`, `n` (1-4), `project`, `tags`.
+**Parameters:** `prompt` (required), `model` (`recraftv4_1` default, `recraftv4_1_vector`, `recraftv4_1_raster`, `recraftv4_1_flash_raster`, Pro variants), `image_size`, `input_style`, `n` (1-4), `client_request_id` (reuse it on a retry: the same ID and params within 24 h return the first call's images without spending credits, or the same Recraft error if the first call failed; other params with the same ID give `idempotency_conflict`), `project`, `tags`.
 
 ### generate_with_subscription
 
