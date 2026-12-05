@@ -150,12 +150,14 @@ Edit the last generated/edited image in the session (conversational editing).
 | prompt | string | Yes | Editing instruction |
 | negative_prompt | string | No | What to avoid |
 | aspect_ratio | string | No | New aspect ratio |
+| session_id | string | No | The session the earlier reply named. Needed when each call starts a new session (Claude.ai, Cowork); otherwise use edit_image with the image_id |
 
 **Example:**
 
 ```json
 {
-  "prompt": "make the colors more vibrant"
+  "prompt": "make the colors more vibrant",
+  "session_id": "sess_1a2b"
 }
 ```
 

@@ -4,7 +4,7 @@ How to build a consistent visual identity with Go Bananas: decide the brand firs
 
 Method adapted from [scenario-labs/skills](https://github.com/scenario-labs/skills) (MIT), rewritten for Go Bananas tools.
 
-Go Bananas makes raster images (PNG and, on the OpenAI models, JPEG or WebP). It does not make vector files: if the user needs an SVG logo, a designer redraws the approved one.
+Go Bananas' own models make raster images (PNG and, on the OpenAI models, JPEG or WebP). When the user needs the logo as an SVG, make the candidates in step 3 with `generate_with_recraft`, so the approved logo is the SVG, and use a PNG copy of it from step 4 on (see step 3).
 
 ---
 
@@ -52,13 +52,23 @@ generate_image({
 })
 ```
 
+**SVG logo.** When the user needs the logo as an SVG, make each candidate with `generate_with_recraft` instead:
+
+```
+generate_with_recraft({ prompt: "Logo mark for Northwind, ...", model: "recraftv4_1_vector", image_size: "1:1" })
+```
+
+- It runs on the signed-in user's own Recraft account, which they connect themselves on the Recraft row of the Go Bananas Dashboard (open to workspace owners and managers), and spends their Recraft credits.
+- An SVG cannot be edited or used as a reference image, and no Go Bananas tool turns one into a PNG. Once the user approves one, ask them to export it as a PNG 1024 pixels or larger (or convert it yourself if you have a shell), upload that with `upload_image_for_editing`, and use the PNG's `image_id` for the letter fixes, placements and colour versions below. The SVG stays the master file.
+- `generate_with_recraft` takes no reference image, so it cannot trace a logo already approved as a raster: a designer redraws that one as a vector.
+
 ## 4. Check the logo
 
 - The name letter by letter.
 - Every shape closed and centered.
 - No likeness to a well-known logo.
 
-One wrong letter on a good logo is an edit:
+One wrong letter on a good logo is an edit (on an SVG logo, an edit of its PNG copy):
 
 ```
 edit_image({ image_id: 88, prompt: "change only the second letter so the name reads NORTHWIND; keep everything else the same" })
@@ -77,6 +87,7 @@ generate_image({
 ```
 
 - The `logo` role tells the model to reproduce the picture exactly. Never ask it to draw the logo again from words.
+- An SVG logo is referenced through its PNG copy's `image_id` (step 3): an SVG cannot be a reference image.
 - One placement per call, one after another: avatar, banner, tote bag, business card, signage.
 - No other words or made-up app screens in the frame. A placement shows the logo in place, not the product working.
 - Always reference the approved logo, never an earlier placement: a copy of a copy drifts.
@@ -92,7 +103,7 @@ A placement where the logo came out changed: run the same call again naming the 
 ## 7. Words and colour versions
 
 - **Taglines, handles, web addresses:** leave room for them and set them in the brand typeface in a design tool. If they must be in the image, quote them exactly and check them letter by letter.
-- **One-colour, reversed and dark versions of the logo:** recolour the approved file in an editor. `edit_image` can do it, but it redraws the whole image, so lay the result over the original and compare the outline before keeping it.
+- **One-colour, reversed and dark versions of the logo:** recolour the approved file in an editor. `edit_image` can do it (on the PNG copy of an SVG logo), but it redraws the whole image, so lay the result over the original and compare the outline before keeping it.
 
 ## 8. Keep the kit together
 
