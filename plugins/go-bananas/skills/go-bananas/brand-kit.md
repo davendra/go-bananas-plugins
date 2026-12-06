@@ -60,7 +60,7 @@ generate_with_recraft({ prompt: "Logo mark for Northwind, ...", model: "recraftv
 
 - It runs on the signed-in user's own Recraft account, which they connect themselves on the Recraft row of the Go Bananas Dashboard (open to workspace owners and managers), and spends their Recraft credits.
 - An SVG cannot be edited or used as a reference image, and no Go Bananas tool turns one into a PNG. Once the user approves one, ask them to export it as a PNG 1024 pixels or larger (or convert it yourself if you have a shell), upload that with `upload_image_for_editing`, and use the PNG's `image_id` for the letter fixes, placements and colour versions below. The SVG stays the master file.
-- `generate_with_recraft` takes no reference image, so it cannot trace a logo already approved as a raster: a designer redraws that one as a vector.
+- `generate_with_recraft` cannot trace a logo already approved as a raster (`style_image_ids` copies a picture's look, not its shapes): a designer redraws that one as a vector.
 
 ## 4. Check the logo
 
