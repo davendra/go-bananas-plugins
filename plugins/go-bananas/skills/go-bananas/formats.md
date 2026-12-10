@@ -21,7 +21,7 @@ Method adapted from [scenario-labs/skills](https://github.com/scenario-labs/skil
 | A nearby ratio that needs more canvas | Extend | `edit_image` on the master with the new `aspect_ratio` |
 | A far ratio (16:9 to 9:16, a wide banner) or a new layout | Recompose | `generate_image` with the master as a `style` reference |
 
-Go Bananas has no resize, crop, upscale or text-overlay tool. Say so rather than pretending a generative step is one.
+Go Bananas has no resize, crop or text-overlay tool. Say so rather than pretending a generative step is one. To make a picture larger without redrawing it, use `upscale_image` (Nano Banana 3, `target_size` "2k" or "4k").
 
 ### Extend
 
@@ -57,12 +57,12 @@ generate_image({
 ## 3. Ratios and exact sizes
 
 - 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9 and 21:9 work on every model.
-- 1:4, 4:1, 1:8 and 8:1 work only on Nano Banana 2.1 (`gemini-nano-banana-2.1`).
+- 1:4, 4:1, 1:8 and 8:1 work only on Nano Banana 2.1 (`gemini-nano-banana-2.1`) and Nano Banana 3 (`gemini-nano-banana-3`).
 - For exact pixels, the OpenAI models take `size: "1280x720"`, but only when both sides are multiples of 16 and the total stays within the limits in the parameter's description. Most platform sizes miss that (1080x1920 does: 1080 is not a multiple of 16), so the usual route is to generate at the ratio in the "Generate at" column below and resize or crop the download.
 
 ## 4. Common placements
 
-Delivery sizes as of 2026. Platforms change them: confirm any contractual size with the user. "Generate at" is the nearest ratio Go Bananas takes and, where 1K output is smaller than the delivery size, the `resolution_tier` to ask for (2k and 4k need Nano Banana 2.1 or Pro). Then crop or shrink the download to the final pixels; Go Bananas has no upscaler, so never generate smaller than the delivery size.
+Delivery sizes as of 2026. Platforms change them: confirm any contractual size with the user. "Generate at" is the nearest ratio Go Bananas takes and, where 1K output is smaller than the delivery size, the `resolution_tier` to ask for (2k and 4k need Nano Banana 2.1 or Pro). Then crop or shrink the download to the final pixels. Generate at or above the delivery size; if a picture still comes out smaller, `upscale_image` makes a 2K or 4K copy on Nano Banana 3 without redrawing it.
 
 | Placement | Deliver | Generate at | Watch for |
 |---|---|---|---|

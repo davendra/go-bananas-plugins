@@ -2,7 +2,7 @@
 
 Detailed comparison of Go Bananas! Standard (Gemini Flash) and Pro (Gemini Pro) models.
 
-> The Standard column below is Nano Banana 2 Lite (`gemini-flash-lite-image`, fixed 1K). Nano Banana 2.1 (`gemini-nano-banana-2.1`) is the other standard-tier model: up to 14 references, extra aspect ratios (1:4 to 8:1), Google Search grounding, thinking mode, and 1K, 2K or 4K output ($0.0336 per 1K image, $0.0504 per 2K, $0.113 per 4K). It replaced Nano Banana 2; `gemini-flash-image` is still accepted as an alias of `gemini-nano-banana-2.1`. `list_models` gives the current capabilities of every model.
+> The Standard column below is Nano Banana 2 Lite (`gemini-flash-lite-image`, fixed 1K). Nano Banana 2.1 (`gemini-nano-banana-2.1`) is the other standard-tier model: up to 14 references, extra aspect ratios (1:4 to 8:1), Google Search grounding, thinking mode, and 1K, 2K or 4K output ($0.0336 per 1K image, $0.0504 per 2K, $0.113 per 4K). It replaced Nano Banana 2; `gemini-flash-image` is still accepted as an alias of `gemini-nano-banana-2.1`. Nano Banana 3 (`gemini-nano-banana-3`) is the third standard-tier model: the same sizes, ratios, references, Search, thinking and prices as 2.1, plus transparent backgrounds (`background: "transparent"` returns a PNG; otherwise it returns JPEG); it needs a Gemini key on a paid tier. `list_models` gives the current capabilities of every model.
 
 ---
 
