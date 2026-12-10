@@ -1,6 +1,6 @@
 # Go Bananas! MCP Tools Reference
 
-Complete documentation for all 60 MCP tools organized by category.
+Complete documentation for all 62 MCP tools organized by category.
 
 ---
 
@@ -54,7 +54,7 @@ Generate new images from text prompts.
 | reference_images | array | No | R2 keys of images stored in this workspace (model-dependent limits). Other keys and URLs are rejected with 400; for a URL use `reference_assets` with `image_url` |
 | style_preset_id | integer | No | Apply saved style preset by ID |
 | style_preset_name | string | No | Apply saved style preset by name |
-| model_id | string | No | gemini-flash-lite-image (default), gemini-nano-banana-2.1, gemini-pro-image, openai-gpt-image-2, openai-gpt-image-2.6-flare, openai-gpt-image-2.6-sunburst, openai-gpt-image-2.5-flare, openai-gpt-image-2.5-sunburst or byteplus-seedream-5.5 (Seedream 5.5; needs the workspace's BytePlus key) |
+| model_id | string | No | gemini-flash-lite-image (default), gemini-nano-banana-2.1, gemini-nano-banana-3, gemini-pro-image, openai-gpt-image-2, openai-gpt-image-2.6-flare, openai-gpt-image-2.6-sunburst, openai-gpt-image-2.5-flare, openai-gpt-image-2.5-sunburst or byteplus-seedream-5.5 (Seedream 5.5; needs the workspace's BytePlus key) |
 | complexity | string | No | GPT Image 2.6 only: `low`, `medium` or `high` planning effort, separate from quality. Omitted, 2.6 plans at `high`. Use `low` for a focused edit (a background, a sign). Other OpenAI models answer 400; Gemini ignores it |
 | project | string | No | Project to file the new images under. Only when the user names one, then keep passing it; "none" for no project. See [Projects and Tags](#projects-and-tags-2-tools) |
 | tags | string[] | No | Tags to add to the new images (up to 10), only when the user asks |
@@ -119,6 +119,41 @@ List curated poster styles available to `generate_poster`, including style IDs, 
 
 **Parameters:** None
 
+### upscale_image
+
+Make a 2K or 4K copy of a stored image with Nano Banana 3 (`gemini-nano-banana-3`), whatever the workspace default. The image goes alone, with no prompt, so the picture keeps its content and shape; the copy is saved as an edit of the original and counts as one image. Needs Nano Banana 3 on the allowlist and a Gemini key. 8K is not available yet.
+
+**Parameters:**
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| image_id | integer | Yes | Image to upscale |
+| target_size | string | No | `2k` (default) or `4k` |
+| project / tags | string / string[] | No | Where to file the copy |
+
+**Example:**
+
+```json
+{ "image_id": 42, "target_size": "4k" }
+```
+
+### decompose_image_layers
+
+Split a stored PNG, JPEG or WebP image into separate full-canvas layers with Nano Banana 3 (`gemini-nano-banana-3`), whatever the workspace default. Layer 1 is the clean background with the objects removed; the others hold the main object, other objects, and text or small details on transparent backgrounds (PNG), all at their original positions. Each saved layer is a new image, an edit of the original, and counts as one image. Layers come back at 1K in the nearest supported aspect ratio, so they may be a little smaller or larger than the original (864x1152 from 900x1200). Needs Nano Banana 3 on the allowlist and a Gemini key.
+
+**Parameters:**
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| image_id | integer | Yes | Image to split |
+| layers | integer | No | 2 to 6 (default 3); layer 1 is the background |
+| instructions | string | No | What to put on the layers, up to 500 characters |
+| project / tags | string / string[] | No | Where to file the layers |
+
+**Example:**
+
+```json
+{ "image_id": 42, "layers": 4, "instructions": "Put the logo on its own layer" }
+```
+
 ### edit_image
 
 Edit a specific image by its database ID.
@@ -128,6 +163,7 @@ Edit a specific image by its database ID.
 |-----------|------|----------|-------------|
 | image_id | integer | Yes | Database ID of image to edit |
 | prompt | string | Yes | Editing instruction |
+| mask_image_id | integer | No | Mask image ID: GPT Image 2, or Nano Banana 3 (`gemini-nano-banana-3`) with a black-and-white PNG, white where the picture may change, the source's size and at most 2048 px a side. Other Gemini models refuse a mask |
 | negative_prompt | string | No | What to avoid |
 | aspect_ratio | string | No | New aspect ratio |
 
