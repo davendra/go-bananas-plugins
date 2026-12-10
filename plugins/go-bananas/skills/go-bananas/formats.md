@@ -85,7 +85,7 @@ Delivery sizes as of 2026. Platforms change them: confirm any contractual size w
 
 ## 5. Words last
 
-Every generative step redraws text, so text on the master would come back changed in each format. Add the words to each final format at its own size: in an editor, or quoted in that format's prompt and checked letter by letter.
+Every generative step redraws text, so text on the master would come back changed in each format. Add the words to each final format at its own size: in an editor, or quoted in that format's prompt and checked letter by letter. A format made with `generate_layered_svg` keeps its words as editable SVG text, so they can be corrected in an SVG editor instead of regenerated.
 
 ## 6. Measure before delivering
 

@@ -1,6 +1,6 @@
 # Go Bananas! MCP Tools Reference
 
-Complete documentation for all 62 MCP tools organized by category.
+Complete documentation for all 65 MCP tools organized by category.
 
 ---
 
@@ -56,6 +56,7 @@ Generate new images from text prompts.
 | style_preset_name | string | No | Apply saved style preset by name |
 | model_id | string | No | gemini-flash-lite-image (default), gemini-nano-banana-2.1, gemini-nano-banana-3, gemini-pro-image, openai-gpt-image-2, openai-gpt-image-2.6-flare, openai-gpt-image-2.6-sunburst, openai-gpt-image-2.5-flare, openai-gpt-image-2.5-sunburst or byteplus-seedream-5.5 (Seedream 5.5; needs the workspace's BytePlus key) |
 | complexity | string | No | GPT Image 2.6 only: `low`, `medium` or `high` planning effort, separate from quality. Omitted, 2.6 plans at `high`. Use `low` for a focused edit (a background, a sign). Other OpenAI models answer 400; Gemini ignores it |
+| thinking_level | string | No | How much Gemini thinks before drawing: `minimal` (fastest), `medium` or `high` (slowest, most careful). Nano Banana 3 and 2.1 only; other models answer 400, and so do `enable_thinking: false` and `image_to_edit_id` with it. Omitted, the model's own default applies |
 | project | string | No | Project to file the new images under. Only when the user names one, then keep passing it; "none" for no project. See [Projects and Tags](#projects-and-tags-2-tools) |
 | tags | string[] | No | Tags to add to the new images (up to 10), only when the user asks |
 | camera_look | string | No | Built-in real-camera look: disposable-flash, skate-fisheye, old-phone-selfie, camcorder-still, point-and-shoot-night, street-candid-35mm, security-camera or instant-film. Describe only subject, action and setting; Go Bananas adds the camera, lighting and texture sentences. Not with enhance_prompt or image_to_edit_id |
@@ -152,6 +153,57 @@ Split a stored PNG, JPEG or WebP image into separate full-canvas layers with Nan
 
 ```json
 { "image_id": 42, "layers": 4, "instructions": "Put the logo on its own layer" }
+```
+
+### cut_out_image
+
+Cut the subject out of a stored PNG, JPEG or WebP image of up to 5 MB onto a transparent background with Nano Banana 3 (`gemini-nano-banana-3`), whatever the workspace default. It runs a 2-layer split, which keeps the subject at its original position (an edit with a transparent background re-centres and redraws it), and saves only the subject layer as a new PNG, an edit of the original, counted as one image. It comes back at 1K in the nearest supported aspect ratio. If Google returns more than 2 layers, the first transparent one after the background is kept and the reply says so; fewer than 2, or none transparent, saves and charges nothing. Needs Nano Banana 3 on the allowlist and a Gemini key.
+
+**Parameters:**
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| image_id | integer | Yes | Image to cut out from |
+| subject | string | No | What to keep, up to 200 characters (default: everything that is not background) |
+| project / tags | string / string[] | No | Where to file the cutout |
+
+**Example:**
+
+```json
+{ "image_id": 42, "subject": "the fern" }
+```
+
+### generate_depth_map
+
+Make a grayscale depth map of a stored PNG, JPEG or WebP image with Nano Banana 3 (`gemini-nano-banana-3`), whatever the workspace default: near surfaces white, far surfaces black. The map is the model's estimate from the picture, not measured depth; small things at the depth of what is behind them (ivy on a wall) can drop out. It is saved as a grey PNG at the original's size (scaled down to 2048x2048 in area if larger), an edit of the original, counted as one image. Needs Nano Banana 3 on the allowlist and a Gemini key.
+
+**Parameters:**
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| image_id | integer | Yes | Image to map |
+| near | string | No | `white` (default) or `black` (the same map inverted) |
+| project / tags | string / string[] | No | Where to file the map |
+
+**Example:**
+
+```json
+{ "image_id": 42, "near": "black" }
+```
+
+### generate_layered_svg
+
+Make an editable layered SVG from a prompt with Nano Banana 3 (`gemini-nano-banana-3`), whatever the workspace default: a poster, logo or illustration split into a group per layer, its text kept as editable SVG `<text>`, its pictured parts embedded as raster images. It is saved as one SVG image (about 11 MB for a poster, at most 16 MB) with a WebP thumbnail from Google's preview, counted as one image; the month needs 17 MB free when it starts. The SVG's web-font `@import` is removed when it is cleaned, so its text uses the fallback fonts it names and can look different from the thumbnail. About 45 s in testing, up to five minutes; one 8K image or layered SVG at a time (a second gets a 429). About $0.13 on the workspace's Gemini key (one measured call); `check_quota` with `output_format: "svg"` estimates it. The SVG cannot be edited with the edit tools. Needs Nano Banana 3 on the allowlist and a Gemini key. For a vector logo or icon made of paths, use `generate_with_recraft`.
+
+**Parameters:**
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| prompt | string | Yes | What the SVG should show; name any text it should carry (up to 16,384 characters) |
+| aspect_ratio | string | No | One of Nano Banana 3's ratios, default `3:4` (the tested shape) |
+| project / tags | string / string[] | No | Where to file the SVG |
+
+**Example:**
+
+```json
+{ "prompt": "A jazz night poster with the title JAZZ NIGHT and a saxophone", "aspect_ratio": "3:4" }
 ```
 
 ### edit_image

@@ -22,7 +22,7 @@ This lane requires Go Bananas user OAuth. An API-key-only MCP client has tenant 
 
 `openai-gpt-image-2` is an OpenAI API model billed through configured provider credentials; it is not the ChatGPT subscription lane.
 
-Editing has no subscription path: `edit_image`, `continue_editing`, `edit_uploaded_image` and the other edit tools use the workspace's keys directly. To make a picture bigger without redrawing it, use `upscale_image` (2K or 4K on Nano Banana 3, the image alone, no prompt; 8K is not available yet). To split a picture into a clean background and transparent layers, use `decompose_image_layers` (Nano Banana 3, 2 to 6 layers, at 1K). For a masked edit on Nano Banana 3, pass `mask_image_id`: a black-and-white PNG of the same size, white where the picture may change, at most 2048 px a side.
+Editing has no subscription path: `edit_image`, `continue_editing`, `edit_uploaded_image` and the other edit tools use the workspace's keys directly. To make a picture bigger without redrawing it, use `upscale_image` (2K or 4K on Nano Banana 3, the image alone, no prompt; 8K upscaling is not available yet). To split a picture into a clean background and transparent layers, use `decompose_image_layers` (Nano Banana 3, 2 to 6 layers, at 1K). To cut the subject out onto a transparent background, keeping it where it was, use `cut_out_image` (Nano Banana 3, at 1K; name the subject to keep with `subject`). For a grayscale depth map (near white, or `near: "black"`), use `generate_depth_map` (Nano Banana 3, the original's size): it is the model's estimate, not measured depth. For a masked edit on Nano Banana 3, pass `mask_image_id`: a black-and-white PNG of the same size, white where the picture may change, at most 2048 px a side.
 
 For the human CLI, `gb generate` uses the configured `auto` lane. Use `--subscription` to require subscription generation or `--provider` to explicitly use the workspace's own provider keys. Always report the returned `source` and `providerApiUsed` provenance fields.
 
@@ -47,6 +47,7 @@ If you have Go Bananas! MCP server configured, use the tools directly:
 get_subscription_status - Check the connected user subscription first
 generate_with_subscription - Generate one image without provider API billing
 generate_with_recraft - SVG, logos and icons, a reworked picture, or the look of your pictures, on the user's own Recraft credits
+generate_layered_svg - An editable layered SVG (poster or illustration, text kept as text) on Nano Banana 3 with workspace keys
 generate_image - Create new images from text prompts
 continue_editing - Edit the last generated image conversationally
 generate_with_character - Create scenes with saved characters
@@ -101,7 +102,7 @@ check_quota({ estimated_images: 1, model_id: "gemini-nano-banana-2.1" })
 | Speed            | Fastest           | Fast             | Quality-optimized | Quality/size dependent  |
 
 **Default provider model: Nano Banana 2 Lite (Flash Lite)**
-Within the explicitly selected provider-backed lane, use `model_id: "gemini-flash-lite-image"` unless the user requests another model or the task clearly needs a capability Lite does not provide. Use Nano Banana 2.1 (`gemini-nano-banana-2.1`) for broader aspect ratios, 2K/4K output, search grounding, or stronger multi-reference workflows. It replaced Nano Banana 2: `gemini-flash-image` is still accepted as an alias of `gemini-nano-banana-2.1`, but use the new ID. Use Nano Banana 3 (`gemini-nano-banana-3`) only when the user asks for it or needs a transparent cut-out from a Gemini model (`background: "transparent"`, which returns a PNG); it needs a paid Gemini key. Use Pro (`gemini-pro-image`) when specifically needed for premium production quality, advanced text rendering, grounding, or 4K output.
+Within the explicitly selected provider-backed lane, use `model_id: "gemini-flash-lite-image"` unless the user requests another model or the task clearly needs a capability Lite does not provide. Use Nano Banana 2.1 (`gemini-nano-banana-2.1`) for broader aspect ratios, 2K/4K output, search grounding, or stronger multi-reference workflows. It replaced Nano Banana 2: `gemini-flash-image` is still accepted as an alias of `gemini-nano-banana-2.1`, but use the new ID. Use Nano Banana 3 (`gemini-nano-banana-3`) only when the user asks for it or needs a transparent cut-out from a Gemini model (`background: "transparent"`, which returns a PNG), or 8K output (`resolution_tier: "8k"` on `generate_image` or `start_generation`: one JPEG of about 42 MB per call, about $0.34, up to 5 minutes, too large to edit or reuse as a reference later; only when the user asks for 8K); it needs a paid Gemini key. Use Pro (`gemini-pro-image`) when specifically needed for premium production quality, advanced text rendering, grounding, or 4K output. Nano Banana 3 and 2.1 take `thinking_level`: `minimal` when speed matters, `high` for dense text or a complex layout (slower), `medium` between them; leave it out otherwise. Every other model refuses it, and so do `enable_thinking: false` and edits (`image_to_edit_id`) with it.
 
 **When to use:**
 
@@ -191,7 +192,7 @@ Every image lands in the gallery. To keep a campaign together:
 For detailed information, see:
 
 <!-- copy-specific:references -->
-- **mcp-tools.md** - All 62 MCP tools with parameters and examples
+- **mcp-tools.md** - All 65 MCP tools with parameters and examples
 - **rest-api.md** - REST endpoints with curl examples
 - **prompt-patterns.md** - Best practices for writing effective prompts
 - **models.md** - Detailed Flash vs Pro feature comparison
