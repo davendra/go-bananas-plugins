@@ -1,6 +1,6 @@
 # Go Bananas! MCP Tools Reference
 
-Complete documentation for all 65 MCP tools organized by category.
+Complete documentation for all 63 MCP tools organized by category.
 
 ---
 
