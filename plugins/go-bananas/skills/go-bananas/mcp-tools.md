@@ -1,6 +1,6 @@
 # Go Bananas! MCP Tools Reference
 
-Complete documentation for all 63 MCP tools organized by category.
+Complete documentation for all 64 MCP tools organized by category.
 
 ---
 
@@ -37,7 +37,7 @@ A camera look's or reference sheet's negative prompt is added as a closing `Avoi
 
 ---
 
-## Image Generation, Posters & Editing (12 tools)
+## Image Generation, Posters & Editing (13 tools)
 
 ### generate_image
 
@@ -75,6 +75,10 @@ Every tool that makes images takes `project` and `tags`.
   "n": 2
 }
 ```
+
+### plan_campaign
+
+Supply `project`, `brand` and `brief`. For a product shoot, supply one saved ID in `product_ids` and one to three distinct `shots` (catalogue, lifestyle, luxury, social, seasonal, detail). Optionally include asset IDs, `direction`, `model_id`, `priority` or `budget_usd`. Review the estimate with the user before sending each returned request to `start_generation`. Keep the original keys for retries.
 
 ### preview_generation
 
